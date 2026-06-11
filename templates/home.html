@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClueQuest — Case Files</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <span class="nav-logo">🔍 ClueQuest</span>
+    <div class="nav-links">
+      <span class="nav-user">Detective: <strong>{{ username }}</strong></span>
+      <a href="/dashboard" class="nav-link">📊 Dashboard</a>
+      <a href="/skill" class="nav-link">🤖 Skill</a>
+      <a href="/logout" class="nav-link nav-logout">🚪 Logout</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Choose Your Case</h1>
+      <p class="hero-sub">Every mystery has a solution. Can you find it?</p>
+    </div>
+    <div class="tape-strip"></div>
+  </header>
+
+  <!-- CASE CARDS -->
+  <main class="main-content">
+    <div class="cases-grid">
+      {% for case in cases %}
+      <div class="case-card" style="animation-delay: {{ loop.index0 * 0.1 }}s">
+        <div class="case-number">Case #{{ case.id }}</div>
+        <h2 class="case-title">{{ case.title }}</h2>
+        <p class="case-preview">{{ case.story[:120] }}…</p>
+
+        <div class="case-meta">
+          <span class="meta-badge">🧩 {{ case.clues | length }} Clues</span>
+          <span class="meta-badge">🎭 {{ case.suspects | length }} Suspects</span>
+        </div>
+
+        <a href="/game/{{ case.id }}" class="btn btn-primary btn-full">
+          🕵️ Investigate →
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>ClueQuest &copy; 2024 — Every clue counts.</p>
+  </footer>
+
+</body>
+</html>

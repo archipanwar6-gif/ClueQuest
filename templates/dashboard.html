@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClueQuest — Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <a href="/" class="nav-logo">🔍 ClueQuest</a>
+    <div class="nav-links">
+      <span class="nav-user">Detective: <strong>{{ username }}</strong></span>
+      <a href="/" class="nav-link">📁 Cases</a>
+      <a href="/skill" class="nav-link">🤖 Skill</a>
+      <a href="/logout" class="nav-link nav-logout">🚪 Logout</a>
+    </div>
+  </nav>
+
+  <main class="dashboard-main">
+
+    <div class="dashboard-header">
+      <h1 class="dash-title">🏆 Detective Leaderboard</h1>
+      <p class="dash-sub">Rankings across all ClueQuest detectives</p>
+    </div>
+
+    <!-- My Stats -->
+    <div class="my-stats">
+      <h2 class="stats-heading">Your Stats, {{ username }}</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-icon">❌</span>
+          <span class="stat-value">{{ my_data.total_wrong or 0 }}</span>
+          <span class="stat-label">Wrong Attempts</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-icon">⏱</span>
+          <span class="stat-value">30s</span>
+          <span class="stat-label">Avg Time Taken</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-icon">💡</span>
+          <span class="stat-value">{{ my_data.total_hints or 0 }}</span>
+          <span class="stat-label">Hints Used</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leaderboard Table -->
+    <div class="leaderboard-section">
+      <h2 class="stats-heading">All Detectives</h2>
+
+      {% if scores %}
+      <div class="table-wrapper">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Detective</th>
+              <th>Cases Played</th>
+              <th>Total Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in scores %}
+            <tr class="{{ 'my-row' if row.username == username else '' }}">
+              <td class="rank-cell">
+                {% if loop.index == 1 %}🥇
+                {% elif loop.index == 2 %}🥈
+                {% elif loop.index == 3 %}🥉
+                {% else %}#{{ loop.index }}
+                {% endif %}
+              </td>
+              <td class="name-cell">
+                {{ row.username }}
+                {% if row.username == username %}<span class="you-badge">YOU</span>{% endif %}
+              </td>
+              <td>{{ row.cases_played }}</td>
+              <td class="score-cell">{{ row.total_score }} pts</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <div class="empty-state">
+          <p>No scores yet. Be the first detective to solve a case!</p>
+          <a href="/" class="btn btn-primary">🕵️ Start Investigating</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="dash-actions">
+      <a href="/" class="btn btn-primary">📁 Back to Cases</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>ClueQuest &copy; 2024 — Every clue counts.</p>
+  </footer>
+
+</body>
+</html>

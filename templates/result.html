@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClueQuest — Verdict</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <a href="/" class="nav-logo">🔍 ClueQuest</a>
+    <div class="nav-links">
+      <span class="nav-user">Detective: <strong>{{ username }}</strong></span>
+      <a href="/" class="nav-link">📁 Cases</a>
+      <a href="/dashboard" class="nav-link">📊 Dashboard</a>
+      <a href="/skill" class="nav-link">🤖 Skill</a>
+      <a href="/logout" class="nav-link nav-logout">🚪 Logout</a>
+    </div>
+  </nav>
+
+  <main class="result-main">
+
+    <!-- Verdict Banner -->
+    <div class="verdict-banner {{ 'correct' if is_correct else 'wrong' }}">
+      {% if is_correct %}
+        <div class="verdict-icon">🏆</div>
+        <h1 class="verdict-title">Case Solved!</h1>
+        <p class="verdict-sub">Outstanding detective work, {{ username }}!</p>
+      {% else %}
+        <div class="verdict-icon">❌</div>
+        <h1 class="verdict-title">Wrong Suspect</h1>
+        <p class="verdict-sub">The culprit slipped through your fingers this time.</p>
+      {% endif %}
+    </div>
+
+    <!-- Score Card -->
+    <div class="result-cards">
+
+      <div class="result-card score-card">
+        <h3 class="rcard-heading">Your Score</h3>
+        <div class="score-big">+{{ score }}</div>
+        <p class="score-label">points earned</p>
+      </div>
+
+      <div class="result-card answer-card">
+        <h3 class="rcard-heading">Your Answer</h3>
+        <p class="answer-chosen {{ 'answer-right' if is_correct else 'answer-wrong' }}">
+          {{ chosen }}
+        </p>
+        {% if not is_correct %}
+        <p class="correct-label">Correct: <strong>{{ case.answer }}</strong></p>
+        {% endif %}
+      </div>
+
+    </div>
+
+    <!-- Solution Reveal -->
+    <div class="solution-box">
+      <h2 class="solution-heading">🗂️ Case Solution</h2>
+      <p class="solution-text">{{ case.solution }}</p>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="result-actions">
+      {% if next_case_id %}
+        <a href="/game/{{ next_case_id }}" class="btn btn-primary">
+          ➡️ Next Case
+        </a>
+      {% endif %}
+      <a href="/" class="btn btn-secondary">📁 All Cases</a>
+      <a href="/dashboard" class="btn btn-secondary">📊 Leaderboard</a>
+    </div>
+
+  </main>
+
+</body>
+</html>

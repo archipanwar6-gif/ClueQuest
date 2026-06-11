@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClueQuest — Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body class="login-page">
+
+  <div class="login-wrapper">
+
+    <!-- Logo / Brand -->
+    <div class="brand">
+      <div class="magnifier-icon">🔍</div>
+      <h1 class="logo-title">ClueQuest</h1>
+      <p class="logo-sub">The Detective Mystery Game</p>
+    </div>
+
+    <!-- Card -->
+    <div class="login-card">
+      <h2 class="card-heading">Enter the Case Files</h2>
+
+      {% if error %}
+        <div class="alert-error">⚠ {{ error }}</div>
+      {% endif %}
+
+      <form method="POST" action="/login">
+
+        <div class="form-group">
+          <label for="username">Detective Name</label>
+          <input type="text" id="username" name="username"
+                 placeholder="e.g. sherlock_h" required autocomplete="off"/>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password"
+                 placeholder="••••••••" required/>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" name="action" value="login" class="btn btn-primary">
+            🔐 Login
+          </button>
+          <button type="submit" name="action" value="register" class="btn btn-secondary">
+            📋 Register
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+    <p class="login-footer">New here? Click <strong>Register</strong> to create an account.</p>
+
+  </div>
+
+</body>
+</html>

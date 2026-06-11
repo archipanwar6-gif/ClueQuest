@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClueQuest — {{ case.title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+ 
+  <!-- NAV -->
+  <nav class="navbar">
+    <a href="/" class="nav-logo">🔍 ClueQuest</a>
+    <div class="nav-links">
+      <span class="nav-user">Detective: <strong>{{ username }}</strong></span>
+      <a href="/" class="nav-link">📁 Cases</a>
+      <a href="/dashboard" class="nav-link">📊 Dashboard</a>
+      <a href="/skill" class="nav-link">🤖 Skill</a>
+      <a href="/logout" class="nav-link nav-logout">🚪 Logout</a>
+    </div>
+  </nav>
+ 
+  <main class="game-main">
+ 
+    <!-- Case Header -->
+    <div class="game-header">
+      <div class="case-tag">Case #{{ case.id }}</div>
+      <h1 class="game-title">{{ case.title }}</h1>
+    </div>
+ 
+    <div class="game-layout">
+ 
+      <!-- LEFT: Story + Clues -->
+      <div class="game-left">
+ 
+        <!-- Story -->
+        <section class="game-section story-section">
+          <h2 class="section-heading">📖 The Case</h2>
+          <p class="story-text">{{ case.story }}</p>
+        </section>
+ 
+        <!-- Clues -->
+        <section class="game-section clues-section">
+          <h2 class="section-heading">🔎 Evidence & Clues</h2>
+          <ul class="clues-list">
+            {% for clue in case.clues %}
+            <li class="clue-item">
+              <span class="clue-number">{{ loop.index }}</span>
+              <span class="clue-text">{{ clue }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+ 
+        <!-- Hint Box — outside the form but JS writes to the hidden field inside -->
+        <section class="game-section hint-section">
+          <button type="button" class="btn btn-hint" onclick="toggleHint()" id="hintBtn">
+            💡 Reveal Hint
+          </button>
+          <div class="hint-box hidden" id="hintBox">
+            <strong>Detective's Tip:</strong> {{ case.hint }}
+          </div>
+        </section>
+ 
+      </div>
+ 
+      <!-- RIGHT: Suspect Selection -->
+      <div class="game-right">
+        <section class="suspects-panel">
+          <h2 class="section-heading">🎭 Suspects</h2>
+          <p class="suspects-sub">Study the evidence, then name your culprit.</p>
+ 
+          <form method="POST" action="/submit" id="suspectForm">
+            <!-- hidden fields sent to /submit -->
+            <input type="hidden" name="case_id"    value="{{ case.id }}"/>
+            <input type="hidden" name="hints_used" value="0" id="hintsUsedField"/>
+ 
+            <div class="suspects-list">
+              {% for suspect in case.suspects %}
+              <label class="suspect-card">
+                <input type="radio" name="suspect" value="{{ suspect }}" required/>
+                <div class="suspect-info">
+                  <span class="suspect-avatar">🕵️</span>
+                  <span class="suspect-name">{{ suspect }}</span>
+                </div>
+                <span class="suspect-check">✓</span>
+              </label>
+              {% endfor %}
+            </div>
+ 
+            <button type="submit" class="btn btn-primary btn-full btn-submit">
+              ⚖️ Submit Verdict
+            </button>
+ 
+          </form>
+ 
+          <!-- Case navigation -->
+          <div class="case-nav">
+            <p class="case-nav-label">Other Cases:</p>
+            <div class="case-nav-links">
+              {% for c in all_cases %}
+                {% if c.id != case.id %}
+                  <a href="/game/{{ c.id }}" class="case-nav-btn">Case #{{ c.id }}</a>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+ 
+        </section>
+      </div>
+ 
+    </div>
+  </main>
+ 
+  <script>
+    let hintRevealed = false; // only count the first reveal, not toggles
+ 
+    function toggleHint() {
+      const box   = document.getElementById("hintBox");
+      const btn   = document.getElementById("hintBtn");
+      const field = document.getElementById("hintsUsedField");
+ 
+      // Show or hide the hint box
+      const isHidden = box.classList.toggle("hidden");
+ 
+      if (!hintRevealed) {
+        // First time the hint is opened — record it
+        hintRevealed  = true;
+        field.value   = "1";           // form will submit hints_used = 1
+        btn.style.borderColor = "var(--gold)";
+        btn.style.color       = "var(--gold)";
+      }
+ 
+      // Update button label to match current state
+      btn.textContent = isHidden ? "💡 Show Hint Again" : "💡 Hide Hint";
+    }
+ 
+    // Highlight the selected suspect card visually
+    document.querySelectorAll('.suspect-card input').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.querySelectorAll('.suspect-card').forEach(c => c.classList.remove('selected'));
+        radio.closest('.suspect-card').classList.add('selected');
+      });
+    });
+  </script>
+ 
+</body>
+</html>

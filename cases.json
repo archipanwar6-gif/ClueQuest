@@ -1,0 +1,66 @@
+[
+  {
+    "id": "1",
+    "title": "The Missing Diamond",
+    "story": "Lady Ashworth's prized Midnight Diamond has vanished from her locked study. The diamond was last seen at 9 PM during a dinner party. The safe was found open at midnight — no signs of forced entry. Three guests had access to the study that evening.",
+    "clues": [
+      "A half-eaten chocolate was found near the safe — Lady Ashworth is allergic to chocolate.",
+      "The gardener, Mr. Hobbs, was seen leaving the east wing at 11:45 PM.",
+      "Chef Pierre's fingerprints were found on the safe handle.",
+      "Miss Clara, the secretary, claimed she was in the kitchen all evening, but the kitchen log shows no record of her.",
+      "A muddy boot print near the window matches gardening boots — size 10."
+    ],
+    "suspects": ["Chef Pierre", "Miss Clara", "Mr. Hobbs (Gardener)"],
+    "answer": "Chef Pierre",
+    "solution": "Chef Pierre's fingerprints on the safe were the key evidence. He had studied locksmithing before becoming a chef and knew how to open it without force. The chocolate near the safe matched the desserts he prepared that evening.",
+    "hint": "Focus on who had both the physical access AND the technical skill to open the safe."
+  },
+  {
+    "id": "2",
+    "title": "The Poisoned Teacup",
+    "story": "Professor Aldridge collapsed at his desk after drinking his evening tea. The housekeeper found him unconscious. The medical examiner confirmed mild poisoning from a rare herb found only in South American botany collections. Three people visited his study that afternoon.",
+    "clues": [
+      "A rare South American herb was found dissolved in the teacup.",
+      "Dr. Malone, a botanist, visited at 3 PM and stayed for one hour.",
+      "The professor's niece, Rose, was seen near his private bookshelf — she stood to inherit his estate.",
+      "The housekeeper, Mrs. Finch, prepared the tea at 4 PM and left it on the desk.",
+      "Dr. Malone's research bag contained specimen jars — one was empty and smelled of herbs."
+    ],
+    "suspects": ["Dr. Malone", "Rose Aldridge", "Mrs. Finch"],
+    "answer": "Dr. Malone",
+    "solution": "Dr. Malone, an expert botanist, had access to the rare South American herb. The empty specimen jar in his bag matched the herb's scent perfectly. He had a long-standing academic dispute with the Professor over stolen research credit.",
+    "hint": "Who had specialized knowledge of rare herbs AND a motive against the professor?"
+  },
+  {
+    "id": "3",
+    "title": "The Stolen Painting",
+    "story": "A priceless Vermeer painting disappeared from the Hargrove Gallery overnight. The security cameras were disabled between 2 AM and 4 AM. The gallery owner, Mr. Hargrove, insists only three people had keycard access that night.",
+    "clues": [
+      "The security system was disabled from an internal terminal — requires admin password.",
+      "Art dealer Victor claimed he was at a hotel across town, but room service has no record of his order.",
+      "The janitor, Sam, badged in at 2:10 AM but his shift doesn't start until 6 AM.",
+      "Gallery assistant Priya's keycard was used to access the storage room at 3:15 AM — she says she was asleep.",
+      "A pawn shop 3 blocks away received a call about selling a 'large framed piece' at 5 AM."
+    ],
+    "suspects": ["Victor (Art Dealer)", "Sam (Janitor)", "Priya (Gallery Assistant)"],
+    "answer": "Sam (Janitor)",
+    "solution": "Sam badged in hours before his shift — a critical mistake. He had memorized the admin password while cleaning near terminals. The pawn shop call matched his voice. He planned to sell the painting internationally but was caught before leaving the city.",
+    "hint": "Who was physically present at an unusual hour with no legitimate reason to be there?"
+  },
+  {
+    "id": "4",
+    "title": "The Midnight Message",
+    "story": "Businessman Howard Crane was found unconscious in his penthouse office with a forged contract on his desk. Someone tried to steal his company by forging his signature. Howard had fired three employees last week. The contract was dated last Tuesday.",
+    "clues": [
+      "The forged signature was done with Howard's personal fountain pen — kept in his locked drawer.",
+      "Ex-lawyer Diane had access to blank legal contracts from her time at the firm.",
+      "IT specialist Marco was fired for accessing confidential files — he still had a copied keycard.",
+      "Ex-assistant Nora knew the office safe combination (changed two weeks ago — or was it?).",
+      "Handwriting analysis shows the forger is left-handed. Diane and Nora are right-handed."
+    ],
+    "suspects": ["Diane (Ex-Lawyer)", "Marco (IT Specialist)", "Nora (Ex-Assistant)"],
+    "answer": "Marco (IT Specialist)",
+    "solution": "Marco is left-handed and had a copied keycard to enter the office. As an IT specialist, he had recovered the old safe combination from a cached backup. He used Diane's legal contract templates (stolen digitally) and Howard's pen to forge the document.",
+    "hint": "Think about who had all three things: physical access, technical skills, AND the left-hand trait."
+  }
+]

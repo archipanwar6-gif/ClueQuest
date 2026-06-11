@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClueQuest — Skill Analysis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar">
+    <a href="/" class="nav-logo">🔍 ClueQuest</a>
+    <div class="nav-links">
+      <span class="nav-user">Detective: <strong>{{ username }}</strong></span>
+      <a href="/"          class="nav-link">📁 Cases</a>
+      <a href="/dashboard" class="nav-link">📊 Dashboard</a>
+      <a href="/skill"     class="nav-link nav-link-active">🤖 Skill</a>
+      <a href="/logout"    class="nav-link nav-logout">🚪 Logout</a>
+    </div>
+  </nav>
+
+  <main class="skill-main">
+
+    <!-- Page heading -->
+    <div class="skill-header">
+      <h1 class="skill-title">🤖 AI Skill Analysis</h1>
+      <p class="skill-sub">
+        A Machine Learning model studied your gameplay and classified your detective rank.
+      </p>
+    </div>
+
+    <!-- ── MY SKILL CARD ───────────────────────────────────── -->
+    <div class="my-skill-card
+      {% if my_level == 'Expert' %}level-expert
+      {% elif my_level == 'Intermediate' %}level-intermediate
+      {% elif my_level == 'Beginner' %}level-beginner
+      {% else %}level-unknown{% endif %}">
+
+      <div class="skill-badge-wrap">
+        <div class="skill-badge">
+          {% if my_level == 'Expert' %}🏆
+          {% elif my_level == 'Intermediate' %}🔎
+          {% elif my_level == 'Beginner' %}📖
+          {% else %}❓{% endif %}
+        </div>
+      </div>
+
+      <div class="skill-card-text">
+        <p class="skill-card-label">Your Skill Level</p>
+        <h2 class="skill-card-level">
+          {% if my_level == 'Not enough data' %}
+            Not Enough Data Yet
+          {% else %}
+            {{ my_level }}
+          {% endif %}
+        </h2>
+
+        {% if my_level == 'Not enough data' %}
+          <p class="skill-card-tip">
+            Play at least <strong>10 cases</strong> so the AI has enough data to analyse you.
+          </p>
+        {% elif my_level == 'Expert' %}
+          <p class="skill-card-tip">
+            Flawless. You solved cases without a single wrong guess or hint. Legendary detective work!
+          </p>
+        {% elif my_level == 'Intermediate' %}
+          <p class="skill-card-tip">
+            Solid work. You make very few mistakes. Push for zero wrong answers to reach Expert.
+          </p>
+        {% else %}
+          <p class="skill-card-tip">
+            Keep going! Reduce wrong guesses and try solving cases without hints to level up.
+          </p>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- ── HOW THE MODEL DECIDED ──────────────────────────── -->
+    <div class="skill-section">
+      <h2 class="section-heading">📊 Your Stats the Model Used</h2>
+
+      <div class="stats-grid-ml">
+
+        <div class="ml-stat {% if wrong == 0 %}ml-stat-good{% elif wrong <= 1 %}ml-stat-ok{% else %}ml-stat-bad{% endif %}">
+          <span class="ml-stat-icon">❌</span>
+          <span class="ml-stat-value">{{ wrong }}</span>
+          <span class="ml-stat-label">Total Wrong Attempts</span>
+          <span class="ml-stat-hint">
+            {% if wrong == 0 %}Perfect!{% elif wrong <= 1 %}Almost perfect{% else %}Try to reduce this{% endif %}
+          </span>
+        </div>
+
+        <div class="ml-stat">
+          <span class="ml-stat-icon">⏱</span>
+          <span class="ml-stat-value">{{ time_s }}s</span>
+          <span class="ml-stat-label">Total Time Taken</span>
+          <span class="ml-stat-hint">Across all cases</span>
+        </div>
+
+        <div class="ml-stat {% if hints == 0 %}ml-stat-good{% elif hints <= 1 %}ml-stat-ok{% else %}ml-stat-bad{% endif %}">
+          <span class="ml-stat-icon">💡</span>
+          <span class="ml-stat-value">{{ hints }}</span>
+          <span class="ml-stat-label">Hints Used</span>
+          <span class="ml-stat-hint">
+            {% if hints == 0 %}None needed!{% else %}Less hints = higher rank{% endif %}
+          </span>
+        </div>
+
+        <div class="ml-stat">
+          <span class="ml-stat-icon">🗂</span>
+          <span class="ml-stat-value">{{ games }}</span>
+          <span class="ml-stat-label">Cases Played</span>
+          <span class="ml-stat-hint">
+            {% if games < 10 %}Need 10+ to train{% else %}Good sample size{% endif %}
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── DECISION RULES (explain AI logic) ─────────────── -->
+    <div class="skill-section">
+      <h2 class="section-heading">🌳 How the AI Decides</h2>
+      <p class="explain-intro">
+        The model is a <strong>Decision Tree</strong> — it asks a series of yes/no questions
+        about your gameplay data, then lands on a label. Here's the logic it learned:
+      </p>
+
+      <div class="decision-tree">
+        <div class="dt-node dt-root">
+          Wrong attempts = 0 AND Hints used = 0?
+        </div>
+        <div class="dt-branches">
+          <div class="dt-branch">
+            <div class="dt-line dt-yes">YES →</div>
+            <div class="dt-leaf leaf-expert">🏆 Expert</div>
+          </div>
+          <div class="dt-branch">
+            <div class="dt-line dt-no">NO ↓</div>
+            <div class="dt-node">Wrong attempts ≤ 1?</div>
+            <div class="dt-branches">
+              <div class="dt-branch">
+                <div class="dt-line dt-yes">YES →</div>
+                <div class="dt-leaf leaf-intermediate">🔎 Intermediate</div>
+              </div>
+              <div class="dt-branch">
+                <div class="dt-line dt-no">NO →</div>
+                <div class="dt-leaf leaf-beginner">📖 Beginner</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ALL PLAYERS TABLE ──────────────────────────────── -->
+    <div class="skill-section">
+      <h2 class="section-heading">👥 All Detectives — AI Classification</h2>
+
+      <!-- Level distribution bar -->
+      {% set total_players = all_players | length %}
+      {% if total_players > 0 %}
+      <div class="dist-bar-wrap">
+        {% if level_counts['Expert'] > 0 %}
+        <div class="dist-seg seg-expert"
+             style="width: {{ (level_counts['Expert'] / total_players * 100) | int }}%"
+             title="Expert: {{ level_counts['Expert'] }}">
+          🏆 {{ level_counts['Expert'] }}
+        </div>
+        {% endif %}
+        {% if level_counts['Intermediate'] > 0 %}
+        <div class="dist-seg seg-intermediate"
+             style="width: {{ (level_counts['Intermediate'] / total_players * 100) | int }}%"
+             title="Intermediate: {{ level_counts['Intermediate'] }}">
+          🔎 {{ level_counts['Intermediate'] }}
+        </div>
+        {% endif %}
+        {% if level_counts['Beginner'] > 0 %}
+        <div class="dist-seg seg-beginner"
+             style="width: {{ (level_counts['Beginner'] / total_players * 100) | int }}%"
+             title="Beginner: {{ level_counts['Beginner'] }}">
+          📖 {{ level_counts['Beginner'] }}
+        </div>
+        {% endif %}
+      </div>
+      <p class="dist-legend">
+        <span class="legend-dot dot-expert"></span> Expert &nbsp;
+        <span class="legend-dot dot-intermediate"></span> Intermediate &nbsp;
+        <span class="legend-dot dot-beginner"></span> Beginner
+      </p>
+      {% endif %}
+
+      {% if all_players %}
+      <div class="table-wrapper">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Detective</th>
+              <th>Cases</th>
+              <th>Wrong</th>
+              <th>Hints</th>
+              <th>AI Level</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in all_players %}
+            <tr class="{{ 'my-row' if p.username == username else '' }}">
+              <td>{{ loop.index }}</td>
+              <td class="name-cell">
+                {{ p.username }}
+                {% if p.username == username %}<span class="you-badge">YOU</span>{% endif %}
+              </td>
+              <td>{{ p.games }}</td>
+              <td>{{ p.wrong }}</td>
+              <td>{{ p.hints }}</td>
+              <td>
+                <span class="level-pill
+                  {% if p.level == 'Expert' %}pill-expert
+                  {% elif p.level == 'Intermediate' %}pill-intermediate
+                  {% else %}pill-beginner{% endif %}">
+                  {% if p.level == 'Expert' %}🏆
+                  {% elif p.level == 'Intermediate' %}🔎
+                  {% else %}📖{% endif %}
+                  {{ p.level }}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% else %}
+        <div class="empty-state">
+          <p>No player data yet. Start solving cases to see skill rankings!</p>
+          <a href="/" class="btn btn-primary">🕵️ Start Investigating</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="dash-actions">
+      <a href="/" class="btn btn-primary">📁 Back to Cases</a>
+      <a href="/dashboard" class="btn btn-secondary">📊 Leaderboard</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>ClueQuest &copy; 2024 — AI-powered detective ranking.</p>
+  </footer>
+
+</body>
+</html>
